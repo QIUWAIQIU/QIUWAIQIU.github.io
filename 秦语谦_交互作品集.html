@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="秦语谦的作品集：用户研究、产品原型与新闻内容。">
+<title>秦语谦 · 作品集</title>
+<style>
+:root{color-scheme:light;--paper:#f9f8fc;--ink:#241b35;--muted:#62596d;--accent:#593088;--line:#e1dbe9;--white:#fff;--serif:"Songti SC","Noto Serif SC",SimSun,serif;--sans:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.7 var(--sans)}
+[hidden]{display:none!important}
+a{color:inherit}
+button{font:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid #8b50c8;outline-offset:5px}
+.shell{width:min(1120px,calc(100% - 72px));margin:auto}
+.top{border-bottom:1px solid var(--line)}
+.top .shell{min-height:73px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-weight:730;letter-spacing:.08em;text-decoration:none}
+.nav{font-size:.9rem;font-weight:650;color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.4em}
+.hero{padding:75px 0 58px;display:grid;grid-template-columns:1.45fr 1fr;gap:50px;align-items:end}
+.eyebrow{color:var(--accent);font-size:.83rem;font-weight:730;letter-spacing:.15em;margin:0 0 8px}
+h1,h2,p{margin-top:0}
+h1{font:750 clamp(3rem,7.8vw,6.25rem)/1.09 var(--serif);letter-spacing:-.065em;margin-bottom:0}
+.hero p:last-child{color:var(--muted);margin:0 0 4px;max-width:21em}
+.hero strong{display:block;color:var(--ink);font-size:1.12rem;margin-bottom:5px}
+.gallery{border-top:1px solid var(--line);padding:25px 0 66px;scroll-margin:16px}
+.gallery-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:20px}
+.gallery-head h2{font:750 1.55rem/1.3 var(--serif);margin:0}
+.gallery-head p{color:var(--muted);font-size:.9rem;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.preview{aspect-ratio:1.48;position:relative;overflow:hidden;display:grid;place-items:center;isolation:isolate;text-decoration:none}
+.preview:focus-visible{outline-offset:-5px;z-index:2}
+.preview>*{transition:transform .25s ease}
+.preview:hover>*{transform:scale(1.045)}
+.sf{background:radial-gradient(ellipse at 15% 15%,#ffe8f1,transparent 70%),linear-gradient(135deg,#ebd8fe,#eddffe 64%,#f4ecfd)}
+.sf .visual{width:73%;max-width:420px;display:grid;grid-template-columns:1.02fr 1fr;align-items:center;gap:12px}
+.sf-map{display:grid;gap:9px;align-content:center;color:#432a5d;font-weight:650;font-size:clamp(.67rem,1.1vw,.85rem)}
+.sf-map span{display:block;padding:.5em .75em;background:#ffffff8c;border:1px solid #fff8;border-radius:.55em;white-space:nowrap}
+.sf-map span:nth-child(2){background:#f9eaff}
+.phone{display:grid;gap:7px;padding:11px 9px;border-radius:14px;background:#fff;color:#402a53;border:3px solid #55366d;box-shadow:0 12px 20px #5d3c7d3c;font-size:clamp(.58rem,1vw,.75rem);line-height:1.35;white-space:nowrap;text-align:center}
+.phone b{background:#684492;color:white;border-radius:7px;padding:10px 3px}
+.phone i{height:4px;border-radius:20px;background:#e4d6ee;margin:0 auto;width:65%}
+.phone i:last-child{width:44%}
+.aura{background:radial-gradient(ellipse at 60% 53%,#704685,#362541 55%,#24172f 88%);color:#fff7f9}
+.aura .visual{width:70%;max-width:340px;position:relative;aspect-ratio:1.5;display:grid;place-items:center}
+.aura .visual::before,.aura .visual::after{content:"";position:absolute;border:1px solid #ead9ef60;width:100%;height:77%;border-radius:50%;transform:rotate(-18deg);pointer-events:none}
+.aura .visual::after{width:82%;height:100%;transform:rotate(23deg);opacity:.65}
+.aura b{font:400 clamp(2rem,4.75vw,3.9rem)/1 Georgia,serif;letter-spacing:.19em;padding-left:.19em;z-index:1;text-shadow:0 1px 20px #fff7}
+.orb{position:absolute;width:19px;height:19px;border-radius:50%;background:#f3c3a2;top:18%;left:19%;box-shadow:0 0 18px #ffcda9a0}
+.orb.second{top:auto;bottom:17%;left:auto;right:13%;width:10px;height:10px;background:#d7a8ff}
+.news{background:radial-gradient(ellipse at 80% 10%,#ffe2d5,transparent 80%),#f2bfae;color:#5c2a24}
+.news .visual{width:73%;max-width:350px;display:grid;grid-template-columns:1fr .46fr;gap:10px;align-items:stretch;filter:drop-shadow(0 8px 15px #7e392042)}
+.frontpage{background:#fff4e9;border-radius:8px;padding:clamp(10px,1.5vw,20px);transform:rotate(-5deg);display:grid;gap:8px;align-content:center}
+.frontpage b{font:750 clamp(1.05rem,2.35vw,1.85rem)/1.2 var(--serif);white-space:nowrap}
+.frontpage i{height:3px;border-radius:10px;background:#dbaf9a}
+.frontpage i:last-child{width:70%}
+.sticker{display:grid;place-items:center;background:#8e4033;color:#fff9ee;margin:14px 0 1px;border-radius:6px;transform:rotate(7deg);padding:6px;font:700 clamp(.8rem,1.6vw,1.25rem)/1.35 Georgia,serif}
+.card-body{padding:19px 20px 20px;display:flex;flex-direction:column;flex:1}
+.card-meta{color:var(--accent);font-weight:680;font-size:.83rem;letter-spacing:.02em;margin:0 0 7px}
+.card h3{margin:0 0 8px;font-size:1.18rem;line-height:1.35}
+.card h3 a{text-decoration:none}
+.card h3 a:hover{text-decoration:underline;text-underline-offset:.22em}
+.card-desc{margin:0 0 17px;color:var(--muted);font-size:.96rem}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.action{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:7px 13px;border-radius:8px;border:1px solid #5d338a;background:#593088;color:white;font-size:.86rem;font-weight:670;text-decoration:none}
+.action:hover{background:#44216b}
+.action.secondary{background:#fff;color:var(--accent);border-color:#ded1ea}
+.action.secondary:hover{background:#f4edf9}
+.detail{padding:34px 0 66px;min-height:70vh}
+.return{display:inline-block;color:var(--accent);font-size:.91rem;font-weight:700;margin:0 0 29px;text-underline-offset:.26em}
+.detail h1{font-size:clamp(2.3rem,6vw,4.35rem);letter-spacing:-.035em;margin:0 0 15px}
+.detail h1:focus{outline:0}
+.lead{font-size:1.1rem;color:var(--muted);max-width:39em;margin:0 0 26px}
+.detail .preview{aspect-ratio:auto;height:clamp(200px,32vw,320px);border-radius:18px;margin-bottom:30px}
+.detail-body{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(220px,1fr);gap:29px}
+.detail-body h2{font-size:1.2rem;margin:0 0 9px}
+.detail-body ul{padding-left:1.25em;margin:0}
+.detail-body li+li{margin-top:.55em}
+.detail-aside{padding:18px 20px;border-radius:12px;background:#eee7f5}
+.detail-aside p{margin:0;color:var(--muted)}
+.detail-aside .action{margin-top:12px}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:.88rem}
+@media(max-width:880px){.shell{width:calc(100% - 48px)}.grid{gap:13px}.card-body{padding:16px 14px}.hero{gap:23px}}
+@media(max-width:640px){.shell{width:calc(100% - 32px)}.top .shell{min-height:59px}.hero{display:block;padding:47px 0 36px}.hero h1{margin-bottom:17px}.hero p:last-child{max-width:none}.grid,.detail-body{grid-template-columns:1fr}.grid{gap:17px}.gallery-head p{font-size:.8rem}.gallery{padding-bottom:43px}.card-body{padding:16px 17px 18px}.detail{padding:24px 0 43px}.sf .visual{max-width:235px}.sf-map,.phone{font-size:.85rem}.aura b{font-size:3.3rem}.frontpage b{font-size:1.65rem}.sticker{font-size:1.1rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.preview>*{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="shell"><a class="brand" href="#home" aria-label="秦语谦作品集首页">秦语谦</a><a class="nav" href="#works">作品目录</a></div>
+</header>
+<main class="shell">
+  <div id="home">
+    <section class="hero" aria-labelledby="headline">
+      <div><p class="eyebrow" lang="en">SELECTED WORK</p><h1 id="headline">秦语谦作品集</h1></div>
+      <p><strong>用户研究 · 产品原型 · 内容创作</strong>从新闻学到市场学，我习惯从人的真实需求出发，用调研梳理问题，再用设计和内容呈现解决思路。</p>
+    </section>
+    <section class="gallery" id="works" aria-labelledby="work-heading">
+      <div class="gallery-head"><h2 id="work-heading">精选作品</h2><p>点击卡片查看项目详情</p></div>
+      <div class="grid">
+        <article class="card">
+          <a class="preview sf" href="#sf" aria-label="查看顺丰创新训练营项目"><div class="visual" aria-hidden="true"><div class="sf-map"><span>运费拆分</span><span>变价确认</span><span>补件进度</span></div><div class="phone"><b>出国安心寄</b><i></i><i></i><i></i></div></div></a>
+          <div class="card-body"><p class="card-meta">用户调研 · 小程序原型</p><h3><a href="#sf">顺丰「出国安心寄」</a></h3><p class="card-desc">从中泰个人寄件场景出发，设计可交互的小程序原型。项目获评“金点子”作品。</p><div class="actions"><a class="action" href="#sf">查看项目</a></div></div>
+        </article>
+        <article class="card">
+          <a class="preview aura" href="#aura" aria-label="查看 AURA 灵韵项目"><div class="visual" aria-hidden="true"><i class="orb"></i><i class="orb second"></i><b lang="en">AURA</b></div></a>
+          <div class="card-body"><p class="card-meta">课程项目 · 交互网站</p><h3><a href="#aura">AURA 灵韵</a></h3><p class="card-desc">通过选图、收藏和 AI 对话，帮助用户探索自己的审美偏好。</p><div class="actions"><a class="action" href="#aura">查看项目</a><a class="action secondary" href="https://aura-v1.vercel.app/" target="_blank" rel="noopener noreferrer">打开演示站</a></div></div>
+        </article>
+        <article class="card">
+          <a class="preview news" href="#news" aria-label="查看九派新闻项目"><div class="visual" aria-hidden="true"><div class="frontpage"><b>本地新闻</b><i></i><i></i><i></i></div><div class="sticker">20 条<br>视频</div></div></a>
+          <div class="card-body"><p class="card-meta">选题采访 · 短视频</p><h3><a href="#news">九派新闻实习作品</a></h3><p class="card-desc">从本地选题和采访到跨平台短视频，参与制作并发布 20 条视频。</p><div class="actions"><a class="action" href="#news">查看项目</a></div></div>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <article class="detail" data-page="sf" hidden aria-labelledby="sf-title">
+    <a class="return" href="#works">返回作品目录</a>
+    <p class="eyebrow">用户调研 · 小程序原型</p>
+    <h1 id="sf-title" tabindex="-1">顺丰「出国安心寄」</h1>
+    <p class="lead">担任顺丰创新训练营项目队长，从中泰个人寄件场景出发，梳理寄件人在寄前估价、海外交件和寄后异常跟进时遇到的问题。</p>
+    <div class="preview sf detail-art" aria-hidden="true"></div>
+    <div class="detail-body"><section><h2>我的工作</h2><ul><li>独立采集和分析约 80 篇小红书笔记及 2,000 余条评论，设计问卷并招募受访者，回收 20 份问卷，完成 6 场访谈。</li><li>比较顺丰国际、DHL 和邮政 EMS 的服务流程，梳理费用、交件和异常跟进中的用户需求。</li><li>独立设计小程序页面及交互，涵盖运费拆分、变价确认和补件进度，协助队友搭建并交付可交互原型。</li></ul></section><aside class="detail-aside"><h2>项目成果</h2><p>项目获评顺丰创新训练营“金点子”作品，并交付可交互的小程序原型。</p></aside></div>
+  </article>
+  <article class="detail" data-page="aura" hidden aria-labelledby="aura-title">
+    <a class="return" href="#works">返回作品目录</a>
+    <p class="eyebrow">课程项目 · 交互网站</p>
+    <h1 id="aura-title" tabindex="-1">AURA 灵韵</h1>
+    <p class="lead">市场学课程小组项目。团队共同搭建了一个审美发现工具的交互原型，让用户通过图片选择和收藏，更具体地理解和表达自己的审美偏好。</p>
+    <div class="preview aura detail-art" aria-hidden="true"></div>
+    <div class="detail-body"><section><h2>体验流程</h2><ul><li>通过多轮图片二选一，形成初步的审美坐标。</li><li>收藏喜欢的图片，在品味星图中浏览收藏和探索相近或不同的风格。</li><li>借助 AI 对话进一步理解自己的选择，并查看作品溯源或尝试图片识别。</li></ul></section><aside class="detail-aside"><h2>团队成果</h2><p>V1 原型整合了 253 张图片，覆盖 31 个审美流派。</p><a class="action" href="https://aura-v1.vercel.app/" target="_blank" rel="noopener noreferrer">打开演示站</a></aside></div>
+  </article>
+  <article class="detail" data-page="news" hidden aria-labelledby="news-title">
+    <a class="return" href="#works">返回作品目录</a>
+    <p class="eyebrow">选题采访 · 短视频</p>
+    <h1 id="news-title" tabindex="-1">九派新闻实习作品</h1>
+    <p class="lead">在长江日报九派新闻实习期间，发掘本地新闻选题，联系当事人采访，制作并发布适合不同平台的短视频。</p>
+    <div class="preview news detail-art" aria-hidden="true"></div>
+    <div class="detail-body"><section><h2>我的工作</h2><ul><li>采访、写作和制作共 20 条视频，分发至微博、抖音、快手和 B 站等平台。</li><li>分析近 80 个同类媒体账号，梳理选题及内容形式，并应用于日常内容制作。</li></ul></section><aside class="detail-aside"><h2>传播表现</h2><p>多条视频获 2,000 余次点赞。一条话题获 565 万阅读、25 家媒体转发，登上武汉同城热搜第一。</p></aside></div>
+  </article>
+</main>
+<footer><div class="shell">秦语谦 · 作品集</div></footer>
+<script>
+const home = document.getElementById('home');
+const pages = new Map([...document.querySelectorAll('[data-page]')].map(page => [page.dataset.page, page]));
+for (const [key, page] of pages) {
+  page.querySelector('.detail-art').append(document.querySelector('.card .preview.' + key + ' .visual').cloneNode(true));
+}
+
+function showPage({ moveFocus = true } = {}) {
+  const key = location.hash.slice(1);
+  const selected = pages.get(key);
+  home.hidden = Boolean(selected);
+  for (const page of pages.values()) page.hidden = page !== selected;
+  const heading = selected?.querySelector('h1');
+  document.title = heading ? heading.textContent + ' · 秦语谦作品集' : '秦语谦 · 作品集';
+  if (selected) {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    if (moveFocus) heading.focus({ preventScroll: true });
+  } else if (key === 'works') {
+    document.getElementById('works').scrollIntoView({ behavior: 'instant' });
+  } else {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+}
+
+window.addEventListener('hashchange', () => showPage());
+showPage({ moveFocus: false });
+</script>
+</body>
+</html>
