@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="秦语谦的作品集，收录品牌内容、消费者洞察与交互产品原型。">
+<title>秦语谦 · 作品集</title>
+<style>
+@font-face{font-family:"GenRyu Portfolio";src:url('works/fonts/genryu-mincho-regular.woff') format('woff');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"GenRyu Portfolio";src:url('works/fonts/genryu-mincho-bold.woff') format('woff');font-style:normal;font-weight:700;font-display:swap}
+:root{color-scheme:light;--ink:#1d1a1c;--muted:#5e565a;--accent:#9a4328;--line:#ece4df;--paper:#fffaf8;--ground:#f1e9e6;--type:"GenRyu Portfolio","GenRyuMin2 TW","GenRyuMin2 JP","GenRyuMin","源流明朝","源流明體月","Songti SC","Noto Serif CJK SC",serif}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 8% 4%,#f8e1e533,transparent 43%),radial-gradient(ellipse at 94% 86%,#e5cbd366,transparent 52%),var(--ground);color:var(--ink);font:16px/1.6 var(--type)}
+a{color:inherit}
+button{font:inherit}
+:focus-visible{outline:3px solid #9f492f;outline-offset:5px}
+.canvas{width:min(1340px,calc(100% - 64px));margin:32px auto;background:
+  radial-gradient(ellipse 280px 180px at 100% 1%,#ead3dc77,transparent 95%),
+  radial-gradient(ellipse 290px 180px at 0% 94%,#ead3dc70,transparent 95%),
+  radial-gradient(circle,#74474b13 .7px,transparent .9px) 0 0/15px 15px,
+  var(--paper);border:1px solid #e5d6d3;box-shadow:0 12px 45px #60484209}
+.wrap{width:min(1150px,calc(100% - 64px));margin:auto}
+header{position:sticky;top:0;z-index:10;width:100%;background:#fffaf8;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.header-inner{min-height:66px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+header strong{font-size:17px;letter-spacing:.12em}
+header nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px 21px}
+header a{font-size:14px;text-underline-offset:5px;color:var(--muted);text-decoration:none;white-space:nowrap}
+header a[aria-current]{color:var(--accent);font-weight:700}
+header a[aria-current] span{text-decoration:underline;text-underline-offset:5px}
+header nav span{display:inline-block;transform:perspective(620px) translateX(var(--text-shift,0px)) rotateY(var(--text-turn,0deg)) scale(var(--text-size,1));transform-origin:center}
+.hero{text-align:center;padding:clamp(18px,4vh,43px) 12px 14px}
+.hero .kicker{color:var(--accent);font-size:14px;font-weight:670;letter-spacing:.15em;margin:0 0 7px}
+h1{font-size:clamp(37px,min(5.3vw,7.8vh),69px);line-height:1.11;letter-spacing:-.045em;margin:0 0 17px}
+.hero p:last-child{color:var(--muted);margin:0}
+.gallery-frame{background:#fff9f6;padding-inline:5%}
+.walkway{--cover-gap:clamp(11px,1.8vw,24px);--edge-padding:clamp(14px,1.8vw,28px);position:relative;display:flex;align-items:stretch;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:none;background:#fff9f6;cursor:grab;touch-action:pan-x pan-y}
+.walkway::-webkit-scrollbar{display:none}
+.walkway.dragging,.walkway.dragging .tile{cursor:grabbing;user-select:none}
+.gallery{--art-width:clamp(150px,min(18.5vw,29vh),244px);position:relative;flex:0 0 auto;display:flex;flex-direction:column;padding:clamp(19px,3.2vh,35px) calc(var(--cover-gap) / 2) clamp(32px,6vh,66px)}
+.gallery:first-child{padding-inline-start:var(--edge-padding)}
+.gallery:last-child{padding-inline-end:var(--edge-padding)}
+.gallery-heading{margin:0 0 clamp(16px,3.7vh,39px);font-size:clamp(15px,1.6vw,21px);line-height:1.35;letter-spacing:.04em;color:#6d4a4b;text-align:center}
+.gallery-heading span{display:inline-block}
+.rail{display:flex;gap:var(--cover-gap);align-items:flex-start}
+.rail .tile{width:var(--art-width);flex:0 0 auto}
+.tile{display:block;text-decoration:none;min-width:0;text-align:center;position:relative;border-radius:13px;--turn:0deg;--size:1;--shift:0px}
+.tile:hover,.tile:focus-visible{z-index:2}
+.gallery-heading,.tile-caption{--text-turn:0deg;--text-size:1;--text-shift:0px}
+.gallery-heading span,.tile-caption{transform:perspective(690px) translateX(var(--text-shift)) rotateY(var(--text-turn)) scale(var(--text-size));transform-origin:center;transition:transform .22s ease}
+.walkway.moving .gallery-heading span,.walkway.moving .tile-caption,.walkway.dragging .gallery-heading span,.walkway.dragging .tile-caption{transition:none}
+.walkway:not(.moving):not(.dragging) .tile:hover .tile-caption,.tile:focus-visible .tile-caption{transform:none}
+.slot{display:grid;place-items:center;aspect-ratio:3 / 4;perspective:690px;margin-block:9px 18px}
+.cover{isolation:isolate;position:relative;display:grid;place-items:center;height:100%;width:100%;border-radius:15px;overflow:hidden;transform:translateX(var(--shift)) rotateY(var(--turn)) scale(var(--size));transition:transform .24s ease,box-shadow .24s ease;box-shadow:0 12px 25px #37241d18;user-select:none}
+.walkway.moving .cover,.walkway.dragging .cover{transition:none}
+.walkway:not(.moving):not(.dragging) .tile:hover .cover,.tile:focus-visible .cover{transform:translateX(var(--shift)) rotateY(var(--turn)) scale(min(1.23, max(1.08, calc(var(--size) + .045))));box-shadow:0 20px 40px #3a262937}
+.cover img{display:block;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none}
+.cover .portrait{object-position:center 45%}
+.cover .ice{object-position:center 52%}
+.visual-label{position:absolute;inset:auto 0 0;padding:36px 10px 14px;text-align:left;background:linear-gradient(transparent,#191018cf);color:#fff;font-size:14px;font-weight:650;letter-spacing:.06em}
+.member{background:#efcbd3 url('works/member-rococo.jpg') center/cover no-repeat;color:#63283c}
+.member-sheet{display:grid;justify-items:center;gap:4px;width:88%;min-width:0;position:relative;text-align:center;padding:8% 0 9%;text-shadow:0 1px 10px #fff}
+.member-sheet small{font-size:clamp(9px,.96vw,13px);font-weight:700;letter-spacing:.14em;line-height:1.15;color:#713047}
+.member-sheet strong{margin:0;font-size:clamp(15px,1.85vw,25px);font-weight:750;line-height:1.12;white-space:nowrap}
+.member-sheet::after{content:"";width:46%;height:1px;margin-top:6px;background:linear-gradient(90deg,transparent,#9c5b70 35% 65%,transparent)}
+.member-seal{position:relative;width:clamp(40px,5vw,72px);aspect-ratio:1;overflow:hidden;border-radius:50%;margin:0 0 5px;background:#f4d8e3;box-shadow:0 0 0 2px #fff5ed,0 0 0 3px #ae70868c,0 5px 11px #883d5940}
+.member-seal img{position:absolute;top:50%;left:50%;transform:translate(-48.4%,-49%);width:129%;height:auto;max-width:none}
+.sf{background:linear-gradient(142deg,#edf5ff,#d4e3fa)}
+.sf-heading{position:absolute;z-index:1;top:8%;left:9%;right:6%;display:grid;gap:2px;text-align:left;color:#123257;line-height:1.12}
+.sf-heading small{font-size:clamp(9px,1.05vw,13px);font-weight:700;letter-spacing:.07em;color:#39699d}
+.sf-heading strong{font-size:clamp(16px,2.25vw,29px);font-weight:850;white-space:nowrap;color:#cf281d}
+.sf-art{position:absolute;inset:auto 0 0;width:100%;aspect-ratio:1010 / 706;overflow:hidden}
+.sf-art img{position:absolute;right:0;bottom:0;width:187.82%;height:auto;max-width:none;mask-image:linear-gradient(90deg,transparent 47%,#000 55%)}
+.aura{display:flex;flex-direction:column;align-items:stretch;background:#0a0a0a}
+.aura-title{flex:none;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:.05em .35em;padding:clamp(10px,1.4vw,18px) 6px;color:#f6f0e6;line-height:1;border-bottom:1px solid #d3bd9b66}
+.aura-title strong{font:700 clamp(28px,4.4vw,62px)/.95 var(--type);letter-spacing:-.045em}
+.aura-title span{font:650 clamp(15px,1.8vw,27px)/1.2 var(--type);white-space:nowrap}
+.aura-art{flex:1;min-height:0;background:#171715 url('works/aura-cover.png') center bottom / auto 211% no-repeat}
+.meta{margin:15px 0 6px;color:var(--accent);font-size:13px;font-weight:700;line-height:1.35;letter-spacing:.05em}
+.tile h3{margin:0;padding:0 2px;font-size:clamp(15px,1.6vw,20px);font-weight:700;line-height:1.35;text-wrap:balance}
+.tile:hover h3,.tile:focus-visible h3{color:var(--accent)}
+.sleep-cover{display:grid;grid-template-columns:100%;grid-template-rows:53% 47%;place-items:stretch;background:#697eaf}
+.sleep-art{background-image:url('works/sleep-cover.jpg');background-size:100% auto;background-repeat:no-repeat;min-width:0;min-height:0}
+.sleep-title{background-size:90% auto;background-position:center 34%;background-color:#a7bde0}
+.sleep-room{background-position:center 92%;border-top:1px solid #e6ebff4a}
+.love-cover{background:radial-gradient(ellipse at 50% 40%,#fcf5e9,#d8b9b5);display:grid;grid-template-rows:minmax(0,1fr);place-items:center}
+.wechat-poster{position:relative;overflow:hidden;aspect-ratio:1086 / 1536;height:94%;border-radius:3px;box-shadow:0 6px 18px #4c273d4c}
+.cover .wechat-poster img{position:absolute;width:111.05%;height:auto;max-width:none;left:-5.52%;top:-39.52%}
+dialog{max-width:min(95vw,560px);width:100%;max-height:96vh;max-height:96dvh;border:0;border-radius:15px;padding:16px;background:#fff;color:var(--ink);box-shadow:0 24px 70px #18101d55}
+dialog::backdrop{background:#211824b9}
+.viewer-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:12px}
+.viewer-head h2{font-size:18px;margin:0}
+.viewer-head button{background:#f2ebe8;color:var(--ink);border:0;border-radius:8px;padding:6px 12px;cursor:pointer}
+video{display:block;width:100%;max-height:72vh;max-height:72dvh;background:#170f17;border-radius:9px}
+.video-link{display:block;width:max-content;margin-top:10px;text-underline-offset:4px;font-size:14px}
+@media(max-width:740px){
+.canvas{width:calc(100% - 16px);margin:8px auto}
+.wrap{width:calc(100% - 26px)}
+.header-inner{min-height:58px;padding:8px 0;gap:12px}
+header strong{white-space:nowrap;font-size:15px}
+header nav{gap:4px 11px}
+header a{font-size:12px}
+.hero{padding:25px 9px 14px}
+h1{font-size:clamp(32px,8.4vw,52px);margin-bottom:10px}
+.hero p:last-child{font-size:14px}
+.gallery{--art-width:clamp(132px,41vw,192px);padding-block:18px 36px}
+.gallery-heading{margin-bottom:27px;font-size:16px}
+.walkway{--cover-gap:12px;--edge-padding:12px}
+.sf-heading strong{font-size:clamp(12px,3.6vw,23px)}
+.member-sheet strong{font-size:clamp(11px,3.25vw,21px)}
+.slot{margin-block:5px 9px}
+.cover{border-radius:12px}
+.meta{margin-top:13px}.tile h3{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){.cover,.tile-caption,.gallery-heading span{transition:none}}
+</style>
+</head>
+<body>
+<div class="canvas">
+  <header>
+    <div class="header-inner wrap"><strong>秦语谦</strong><nav aria-label="作品分类"><a href="#product"><span>产品设计</span></a><a href="#creative"><span>品牌创意</span></a><a href="#news"><span>新闻与运营</span></a></nav></div>
+  </header>
+  <main>
+    <section class="hero wrap" aria-labelledby="page-title">
+      <p class="kicker" lang="en">SELECTED WORK</p>
+      <h1 id="page-title">秦语谦作品集</h1>
+      <p>用户研究、品牌创意与新闻写作</p>
+    </section>
+    <div class="gallery-frame">
+    <div class="walkway" id="walkway" role="region" aria-label="横向作品画廊" tabindex="0">
+    <section class="gallery" id="product" aria-labelledby="product-title">
+      <h2 class="gallery-heading" id="product-title"><span>用户研究与产品设计</span></h2>
+      <div class="rail">
+        <a class="tile" href="works/sf-prototype.html" target="_blank" rel="noopener noreferrer">
+          <div class="slot"><div class="cover sf" aria-hidden="true"><div class="sf-heading"><small lang="en">SF EXPRESS</small><strong>出国安心寄</strong></div><div class="sf-art"><img src="works/sf-cover.png" alt=""></div></div></div>
+          <div class="tile-caption"><p class="meta">小程序原型</p><h3>顺丰「出国安心寄」</h3></div>
+        </a>
+        <a class="tile" href="https://joeyowo.github.io/flowerknows-member-insight/" target="_blank" rel="noopener noreferrer">
+          <div class="slot"><div class="cover member" aria-hidden="true"><div class="member-sheet"><div class="member-seal"><img src="works/flowerknows-pink-avatar.png" alt=""></div><small lang="en">FLOWER KNOWS</small><strong>会员洞察平台</strong></div></div></div>
+          <div class="tile-caption"><p class="meta">To B 产品</p><h3>花知晓会员洞察平台</h3></div>
+        </a>
+        <a class="tile" href="https://aura-lingyun.vercel.app/?dev=demo" target="_blank" rel="noopener noreferrer">
+          <div class="slot"><div class="cover aura" aria-hidden="true"><div class="aura-title"><strong lang="en">AURA</strong><span>灵韵</span></div><div class="aura-art"></div></div></div>
+          <div class="tile-caption"><p class="meta">AI 产品原型</p><h3>AURA 灵韵</h3></div>
+        </a>
+      </div>
+    </section>
+    <section class="gallery" id="creative" aria-labelledby="creative-title">
+      <h2 class="gallery-heading" id="creative-title"><span>品牌创意与视频制作</span></h2>
+      <div class="rail">
+        <a class="tile" href="works/ad.mp4" data-video="花知晓广告短片" data-poster="works/ad.jpg">
+          <div class="slot"><div class="cover"><img class="portrait" src="works/ad.jpg" alt=""><span class="visual-label">观看短片</span></div></div>
+          <div class="tile-caption"><p class="meta">品牌广告</p><h3>花知晓广告短片</h3></div>
+        </a>
+        <a class="tile" href="works/film.mp4" data-video="花知晓系列创意短片" data-poster="works/film.jpg">
+          <div class="slot"><div class="cover"><img class="ice" src="works/film.jpg" alt=""><span class="visual-label">观看短片</span></div></div>
+          <div class="tile-caption"><p class="meta">创意短片</p><h3>花知晓系列创意短片</h3></div>
+        </a>
+      </div>
+    </section>
+    <section class="gallery" id="news" aria-labelledby="news-title">
+      <h2 class="gallery-heading" id="news-title"><span>新闻写作与内容运营</span></h2>
+      <div class="rail">
+        <a class="tile" href="https://mp.weixin.qq.com/s/x06zKr6YwOLANqBlGWZHEw" target="_blank" rel="noopener noreferrer">
+          <div class="slot"><div class="cover sleep-cover" aria-hidden="true"><div class="sleep-art sleep-title"></div><div class="sleep-art sleep-room"></div></div></div>
+          <div class="tile-caption"><p class="meta">数据新闻</p><h3>被睡眠困扰的 3 亿人里，有你吗？</h3></div>
+        </a>
+        <a class="tile" href="https://mp.weixin.qq.com/s/kp_xv6Be8xfMaJEv18lU4g" target="_blank" rel="noopener noreferrer">
+          <div class="slot"><div class="cover love-cover" aria-hidden="true"><div class="wechat-poster"><img src="works/love-dive-cover.jpg" alt=""></div></div></div>
+          <div class="tile-caption"><p class="meta">公众号专题</p><h3>LOVE DIVE｜角色是虚拟的，爱呢？</h3></div>
+        </a>
+      </div>
+    </section>
+    </div>
+    </div>
+  </main>
+</div>
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <div class="viewer-head"><h2 id="viewer-title"></h2><form method="dialog"><button type="submit">关闭</button></form></div>
+  <video controls playsinline preload="none"></video>
+  <a class="video-link" target="_blank" rel="noopener noreferrer">单独打开视频</a>
+</dialog>
+<script>
+const viewer = document.getElementById('viewer');
+const player = viewer.querySelector('video');
+let videoTrigger;
+const walkway = document.getElementById('walkway');
+const rooms = [...walkway.querySelectorAll('.gallery')];
+const nav = [...document.querySelectorAll('header nav a')];
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const scrollMax = () => Math.max(0, walkway.scrollWidth - walkway.clientWidth);
+const tiles = [...walkway.querySelectorAll('.tile')];
+const headings = [...walkway.querySelectorAll('.gallery-heading')];
+function roomStart(room) {
+  return Math.max(0, Math.min(scrollMax(), room.offsetLeft + (room.offsetWidth - walkway.clientWidth) / 2));
+}
+function updatePosition() {
+  const center = walkway.scrollLeft;
+  let current = 0;
+  rooms.forEach((room, index) => {
+    if (Math.abs(roomStart(room) - center) < Math.abs(roomStart(rooms[current]) - center)) current = index;
+  });
+  if (scrollMax() > 0 && center >= scrollMax() - 2) current = rooms.length - 1;
+  nav.forEach((link, index) => {
+    if (index === current) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+}
+function poseAt(position, mobile) {
+  const edge = Math.min(1, Math.abs(position));
+  const depth = Math.pow(edge, 1.25);
+  const size = mobile ? .83 + depth * .27 : .72 + depth * .47;
+  const turn = -Math.sign(position) * depth * (mobile ? 23 : 37);
+  const shift = Math.sign(position) * depth * (mobile ? -4 : -8);
+  return {size, turn, shift};
+}
+function renderCurve() {
+  const frame = walkway.getBoundingClientRect();
+  const halfway = frame.width / 2;
+  if (!halfway) return;
+  const mobile = frame.width < 660;
+  const poseFor = element => {
+    const rect = element.getBoundingClientRect();
+    return poseAt((rect.left + rect.width / 2 - frame.left - halfway) / halfway, mobile);
+  };
+  const poses = tiles.map(poseFor);
+  const headingPoses = headings.map(poseFor);
+  const navPoses = rooms.map(poseFor);
+  function setTextPose(element, {size, turn, shift}, intensity) {
+    element.style.setProperty('--text-size', (1 + (size - 1) * intensity).toFixed(3));
+    element.style.setProperty('--text-turn', (turn * intensity).toFixed(2) + 'deg');
+    element.style.setProperty('--text-shift', (shift * intensity).toFixed(2) + 'px');
+  }
+  tiles.forEach((tile, index) => {
+    const pose = poses[index];
+    tile.style.setProperty('--size', pose.size.toFixed(3));
+    tile.style.setProperty('--turn', pose.turn.toFixed(2) + 'deg');
+    tile.style.setProperty('--shift', pose.shift.toFixed(2) + 'px');
+    setTextPose(tile.querySelector('.tile-caption'), pose, .23);
+  });
+  headings.forEach((heading, index) => setTextPose(heading, headingPoses[index], .27));
+  nav.forEach((link, index) => setTextPose(link, navPoses[index], .25));
+}
+let framePending = false;
+let idleTimer;
+function refreshGallery() {
+  if (framePending) return;
+  framePending = true;
+  requestAnimationFrame(() => {
+    framePending = false;
+    renderCurve();
+    updatePosition();
+  });
+}
+function jumpTo(room, animate = true) {
+  stopGlide();
+  walkway.scrollTo({left: roomStart(room), behavior: animate && !reducedMotion.matches ? 'smooth' : 'instant'});
+}
+nav.forEach((link, index) => {
+  link.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+    jumpTo(rooms[index]);
+  });
+});
+function goToLocation() {
+  const room = rooms.find(section => '#' + section.id === location.hash);
+  jumpTo(room || rooms[0], false);
+}
+window.addEventListener('popstate', goToLocation);
+window.addEventListener('hashchange', goToLocation);
+walkway.addEventListener('scroll', () => {
+  walkway.classList.add('moving');
+  clearTimeout(idleTimer);
+  idleTimer = setTimeout(() => walkway.classList.remove('moving'), 105);
+  refreshGallery();
+}, {passive: true});
+let pointer = null;
+let blockClickUntil = 0;
+let glideFrame = null;
+function stopGlide() {
+  if (glideFrame !== null) cancelAnimationFrame(glideFrame);
+  glideFrame = null;
+}
+function glide(initialVelocity, startedAt) {
+  if (reducedMotion.matches || Math.abs(initialVelocity) < .06) return;
+  let velocity = Math.max(-1.65, Math.min(1.65, initialVelocity));
+  let left = walkway.scrollLeft;
+  let previous = startedAt;
+  const brakeTime = 118;
+  function tick(now) {
+    const elapsed = Math.min(40, Math.max(0, now - previous));
+    previous = now;
+    const decay = Math.exp(-elapsed / brakeTime);
+    const target = left + velocity * brakeTime * (1 - decay);
+    const limit = scrollMax();
+    left = Math.max(0, Math.min(limit, target));
+    walkway.scrollLeft = left;
+    velocity *= decay;
+    if (left === 0 || left === limit || Math.abs(velocity) < .035 || now - startedAt > 460) {
+      glideFrame = null;
+      return;
+    }
+    glideFrame = requestAnimationFrame(tick);
+  }
+  glideFrame = requestAnimationFrame(tick);
+}
+walkway.addEventListener('pointerdown', event => {
+  stopGlide();
+  if (event.pointerType !== 'mouse' || event.button !== 0) return;
+  blockClickUntil = 0;
+  pointer = {id: event.pointerId, x: event.clientX, y: event.clientY, left: walkway.scrollLeft,
+    lastX: event.clientX, movedAt: performance.now(), velocity: 0, dragging: false};
+});
+window.addEventListener('pointermove', event => {
+  if (pointer?.id !== event.pointerId) return;
+  const distance = event.clientX - pointer.x;
+  const now = performance.now();
+  if (!pointer.dragging) {
+    if (Math.abs(distance) < 5 || Math.abs(distance) < Math.abs(event.clientY - pointer.y)) return;
+    pointer.dragging = true;
+    walkway.classList.add('dragging');
+    walkway.setPointerCapture(event.pointerId);
+  }
+  event.preventDefault();
+  const dt = Math.max(1, now - pointer.movedAt);
+  const speed = Math.max(-3, Math.min(3, (pointer.lastX - event.clientX) / dt));
+  const weight = dt >= 75 ? 1 : Math.min(.8, .3 + dt / 70);
+  pointer.velocity = pointer.velocity * (1 - weight) + speed * weight;
+  pointer.lastX = event.clientX;
+  pointer.movedAt = now;
+  walkway.scrollLeft = pointer.left - distance;
+});
+function releasePointer(event) {
+  if (pointer?.id !== event.pointerId) return;
+  const now = performance.now();
+  const finished = pointer;
+  pointer = null;
+  walkway.classList.remove('dragging');
+  if (!finished.dragging) return;
+  blockClickUntil = now + 400;
+  const pause = now - finished.movedAt;
+  if (event.type === 'pointerup' && pause < 90) glide(finished.velocity * (1 - pause / 105), now);
+}
+window.addEventListener('pointerup', releasePointer);
+window.addEventListener('pointercancel', releasePointer);
+walkway.addEventListener('lostpointercapture', releasePointer);
+walkway.addEventListener('dragstart', event => event.preventDefault());
+walkway.addEventListener('click', event => {
+  if (event.detail && performance.now() < blockClickUntil) {
+    event.preventDefault();
+    event.stopPropagation();
+  }
+}, true);
+walkway.addEventListener('wheel', event => {
+  if (event.ctrlKey) return;
+  stopGlide();
+  if (Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+  const delta = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? walkway.clientWidth : 1);
+  const target = Math.max(0, Math.min(scrollMax(), walkway.scrollLeft + delta));
+  if (Math.abs(target - walkway.scrollLeft) < 1) return;
+  event.preventDefault();
+  walkway.scrollLeft = target;
+}, {passive: false});
+walkway.addEventListener('keydown', event => {
+  if (event.target !== walkway || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+  event.preventDefault();
+  stopGlide();
+  const direction = event.key === 'ArrowLeft' ? -1 : 1;
+  walkway.scrollBy({left: direction * walkway.clientWidth * 0.5, behavior: reducedMotion.matches ? 'instant' : 'smooth'});
+});
+new ResizeObserver(refreshGallery).observe(walkway);
+requestAnimationFrame(() => { goToLocation(); refreshGallery(); });
+for (const link of document.querySelectorAll('[data-video]')) {
+  link.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || typeof viewer.showModal !== 'function') return;
+    event.preventDefault();
+    videoTrigger = link;
+    document.getElementById('viewer-title').textContent = link.dataset.video;
+    viewer.querySelector('.video-link').href = link.href;
+    player.poster = link.dataset.poster;
+    player.src = link.href;
+    viewer.showModal();
+    player.play().catch(() => {});
+  });
+}
+viewer.addEventListener('close', () => {
+  player.pause();
+  player.removeAttribute('src');
+  player.load();
+  videoTrigger?.focus({preventScroll: true});
+});
+</script>
+</body>
+</html>
