@@ -64,12 +64,8 @@ h1{font-size:clamp(37px,min(5.3vw,7.8vh),69px);line-height:1.11;letter-spacing:-
 .member-sheet::after{content:"";width:46%;height:1px;margin-top:6px;background:linear-gradient(90deg,transparent,#9c5b70 35% 65%,transparent)}
 .member-seal{position:relative;width:clamp(40px,5vw,72px);aspect-ratio:1;overflow:hidden;border-radius:50%;margin:0 0 5px;background:#f4d8e3;box-shadow:0 0 0 2px #fff5ed,0 0 0 3px #ae70868c,0 5px 11px #883d5940}
 .member-seal img{position:absolute;top:50%;left:50%;transform:translate(-48.4%,-49%);width:129%;height:auto;max-width:none}
-.sf{background:linear-gradient(142deg,#edf5ff,#d4e3fa)}
-.sf-heading{position:absolute;z-index:1;top:8%;left:9%;right:6%;display:grid;gap:2px;text-align:left;color:#123257;line-height:1.12}
-.sf-heading small{font-size:clamp(9px,1.05vw,13px);font-weight:700;letter-spacing:.07em;color:#39699d}
-.sf-heading strong{font-size:clamp(16px,2.25vw,29px);font-weight:850;white-space:nowrap;color:#cf281d}
-.sf-art{position:absolute;inset:auto 0 0;width:100%;aspect-ratio:1010 / 706;overflow:hidden}
-.sf-art img{position:absolute;right:0;bottom:0;width:187.82%;height:auto;max-width:none;mask-image:linear-gradient(90deg,transparent 47%,#000 55%)}
+.sf{background:#f4dfba}
+.sf img{object-fit:contain}
 .aura{background:#4b3d34}
 .aura img{object-position:center top}
 .meta{margin:15px 0 6px;color:var(--accent);font-size:13px;font-weight:700;line-height:1.35;letter-spacing:.05em}
@@ -102,7 +98,6 @@ h1{font-size:clamp(32px,8.4vw,52px);margin-bottom:10px}
 .gallery{--art-width:clamp(132px,41vw,192px);padding-block:18px 36px}
 .gallery-heading{margin-bottom:27px;font-size:16px}
 .walkway{--cover-gap:12px;--edge-padding:12px}
-.sf-heading strong{font-size:clamp(12px,3.6vw,23px)}
 .member-sheet strong{font-size:clamp(11px,3.25vw,21px)}
 .slot{margin-block:5px 9px}
 .cover{border-radius:12px}
@@ -128,7 +123,7 @@ h1{font-size:clamp(32px,8.4vw,52px);margin-bottom:10px}
       <h2 class="gallery-heading" id="product-title"><span>用户研究与产品设计</span></h2>
       <div class="rail">
         <a class="tile" href="sf-case.html" target="_blank" rel="noopener noreferrer">
-          <div class="slot"><div class="cover sf" aria-hidden="true"><div class="sf-heading"><small lang="en">SF EXPRESS</small><strong>出国安心寄</strong></div><div class="sf-art"><img src="works/sf-cover.png" alt=""></div></div></div>
+          <div class="slot"><div class="cover sf" aria-hidden="true"><img src="sf-illustrated-cover.jpg" alt=""></div></div>
           <div class="tile-caption"><p class="meta">小程序原型</p><h3>顺丰「出国安心寄」</h3></div>
         </a>
         <a class="tile" href="https://joeyowo.github.io/flowerknows-member-insight/" target="_blank" rel="noopener noreferrer">
